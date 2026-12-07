@@ -5,34 +5,34 @@
 ## 🚀 Advanced Features
 * **Simple Monitoring:** standard API and Shizuku `dumpsys` data.
 * **Health Metrics:** Calculates actual battery health with Shizuku.
-* **Thermal:** Monitor  charging current and temperature.
+* **Thermal:** Monitor charging current and temperature.
 
-> It hides shizuku features if you don't have it enabled and connected.
+> It hides Shizuku features if you don't have it enabled and connected.
 
 ## 🖼️ Gallery
-![Result](https://github.com/ActuallyTrizon/DroidPulse/raw/main/result.jpg)
-
+![Result](gallery/example-1.jpg)
 
 ## 🚀 Installation & Usage
-1. Install Termux from GitHub or F-Droid.
-2. Install Termux Api from GitHub or F-Droid.
-3. Install dependencies:
+1. Install [Termux](https://github.com/termux/termux-app) and [Termux:API](https://github.com/termux/termux-api) from F-Droid or GitHub.
+2. Download and extract the source code.
+3. From the project folder, run the installer:
+   ```bash
+   bash setup.sh
    ```
-   pkg update && pkg install python termux-api -y
-4. Download the source code.
-5. Extract the zip.
-6. Run ```cd ~/storage/downloads/ToolDroid-Main/```
-8. Run ```ls``` (Optional)
-9. Run ```python tooldroid.py```
+   It installs `python`, `termux-api` and `curl`, sets up Shizuku, and registers the `tooldroid` command.
+4. Start it:
+   ```bash
+   tooldroid
+   ```
+
+Use `bash setup.sh --skip-shizuku` if you only want the default metrics.
 
 ## Shizuku 🦊
-**Activate Shizuku**
-1. export rish
-2. make folder in termux's storage named ```rish```
-3. move the ```rish``` to the rish folder
-4. in termux run ```cd ~/storage/rish/```
-5. run ```sh rish```
-6. quit session by pressing quit in notifications
-7. Now you can enjoy!
+Shizuku is optional. It unlocks the advanced battery, thermal, network and process metrics.
 
-# You must have Shizuku running
+1. Install the [Shizuku](https://shizuku.rikka.app/) app and start its service.
+2. Run `bash setup.sh` (or `bash installers/shizuku.sh`) to install the `rish` bridge.
+3. Run `rish` once to grant Shizuku permission.
+4. Launch `tooldroid` — Shizuku metrics appear once `rish` is on `PATH` and authorized.
+
+# You must have Shizuku running for the advanced metrics
